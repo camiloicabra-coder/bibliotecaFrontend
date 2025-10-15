@@ -1,0 +1,53 @@
+<h2>{{ loanId ? 'Editar' : 'Nuevo' }} Préstamo</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label>Libro *</label>
+    <select formControlName="bookId">
+      <option [ngValue]="null">-- Seleccione --</option>
+      <option *ngFor="let b of books" [ngValue]="b.id">{{ b.title }}</option>
+    </select>
+    <div *ngIf="form.controls.bookId.touched && form.controls.bookId.invalid" style="color:red">
+      Debes seleccionar un libro.
+    </div>
+  </div>
+
+  <div>
+    <label>Miembro *</label>
+    <select formControlName="memberId">
+      <option [ngValue]="null">-- Seleccione --</option>
+      <option *ngFor="let m of members" [ngValue]="m.id">{{ m.fullName }}</option>
+    </select>
+    <div *ngIf="form.controls.memberId.touched && form.controls.memberId.invalid" style="color:red">
+      Debes seleccionar un miembro.
+    </div>
+  </div>
+
+  <div>
+    <label>Días de préstamo</label>
+    <input type="number" formControlName="days" min="1" />
+  </div>
+
+  <div>
+    <label>Estado</label>
+    <select formControlName="status">
+      <option value="ACTIVE">ACTIVO</option>
+      <option value="RETURNED">DEVUELTO</option>
+      <option value="OVERDUE">ATRASADO</option>
+    </select>
+  </div>
+
+  <div>
+    <label>Fecha devolución</label>
+    <input type="date" formControlName="returnDate" />
+  </div>
+
+  <div style="margin-top:12px">
+    <button type="submit" [disabled]="submitting">{{ loanId ? 'Actualizar' : 'Crear' }}</button>
+    <button type="button" (click)="router.navigateByUrl('/loans')">Cancelar</button>
+  </div>
+
+  <div *ngIf="error" style="color:red; margin-top:8px">
+    {{ error }}
+  </div>
+</form>

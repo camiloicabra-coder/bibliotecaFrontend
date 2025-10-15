@@ -1,0 +1,55 @@
+<h2>Agregar nuevo libro</h2>
+
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <div>
+    <label>Título *</label><br/>
+    <input formControlName="title" />
+    <div *ngIf="form.controls.title.touched && form.controls.title.invalid" style="color:red">
+      Título es requerido (min 2 caracteres).
+    </div>
+  </div>
+
+  <div>
+    <label>Autor</label><br/>
+    <input formControlName="author" />
+  </div>
+
+  <div>
+    <label>ISBN</label><br/>
+    <input formControlName="isbn" />
+  </div>
+
+  <div>
+    <label>Año de publicación</label><br/>
+    <input type="number" formControlName="publishedYear" />
+  </div>
+
+  <div>
+    <label>Copias totales *</label><br/>
+    <input type="number" formControlName="totalCopies" min="1" />
+    <div *ngIf="form.controls.totalCopies.touched && form.controls.totalCopies.invalid" style="color:red">
+      Debe ser al menos 1.
+    </div>
+  </div>
+
+  <div>
+    <label>Sucursal *</label><br/>
+    <select formControlName="libraryId">
+      <option [ngValue]="null">-- Seleccione --</option>
+      <option *ngFor="let b of branches" [ngValue]="b.id">{{ b.name }} {{ b.location ? ' - ' + b.location : ''}}</option>
+    </select>
+    <div *ngIf="form.controls.libraryId.touched && form.controls.libraryId.invalid" style="color:red">
+      Debes seleccionar una sucursal.
+    </div>
+    <div *ngIf="loadingBranches">Cargando sucursales...</div>
+  </div>
+
+  <div style="margin-top:12px">
+    <button type="submit" [disabled]="submitting">Crear</button>
+    <button type="button" (click)="router.navigateByUrl('/books')">Cancelar</button>
+  </div>
+
+  <div *ngIf="error" style="color:red; margin-top:8px">
+    {{ error }}
+  </div>
+</form>

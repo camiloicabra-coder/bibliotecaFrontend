@@ -1,0 +1,27 @@
+<div *ngIf="loading">Cargando detalles...</div>
+
+<div *ngIf="error" style="color:red; margin:8px 0">{{ error }}</div>
+
+<!-- Mostrar solo cuando book existe -->
+<ng-container *ngIf="book as b; else notFound">
+  <h2>{{ b.title }}</h2>
+
+  <p><strong>Autor:</strong> {{ b.author || '—' }}</p>
+  <p><strong>ISBN:</strong> {{ b.isbn || '—' }}</p>
+  <p><strong>Año:</strong> {{ b.publishedYear ?? '—' }}</p>
+  <p><strong>Copias totales:</strong> {{ b.totalCopies ?? '—' }}</p>
+  <p><strong>Copias disponibles:</strong> {{ b.availableCopies ?? '—' }}</p>
+
+  <!-- tu backend devuelve `library` (no libraryBranch) -->
+  <p><strong>Sucursal:</strong> {{ b.library?.name || '—' }}</p>
+  <p *ngIf="b.library?.address"><strong>Dirección:</strong> {{ b.library?.address }}</p>
+
+  <div style="margin-top:12px">
+    <button (click)="goToLoanCreation()">Realizar préstamo</button>
+    <button (click)="router.navigateByUrl('/books')" style="margin-left:8px">Volver</button>
+  </div>
+</ng-container>
+
+<ng-template #notFound>
+  <div>No se encontró el libro.</div>
+</ng-template>

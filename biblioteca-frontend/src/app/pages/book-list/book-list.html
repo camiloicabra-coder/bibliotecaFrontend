@@ -1,0 +1,24 @@
+<h2>📚 Lista de Libros</h2>
+
+<p>
+  <a routerLink="/books/new">+ Agregar libro</a>
+</p>
+
+<!-- Estado de carga -->
+<div *ngIf="loading">Cargando libros...</div>
+
+<!-- Error -->
+<div *ngIf="error" style="color: red;">{{ error }}</div>
+
+<!-- ✅ Lista de libros con enlace -->
+<ul *ngIf="!loading && books.length > 0; else noBooks">
+  <li *ngFor="let book of books">
+    <a [routerLink]="['/books', book.id]">
+      {{ book.title }} — {{ book.author }} ({{ book.publishedYear }})
+    </a>
+  </li>
+</ul>
+
+<ng-template #noBooks>
+  <p>No hay libros disponibles.</p>
+</ng-template>

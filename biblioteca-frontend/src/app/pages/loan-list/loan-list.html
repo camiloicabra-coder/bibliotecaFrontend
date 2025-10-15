@@ -1,0 +1,76 @@
+<h2> Préstamos</h2>
+
+<!-- Búsqueda por ID de miembro -->
+<div style="margin-bottom: 1rem;">
+  <div>
+  <label for="memberId">Buscar préstamos por ID de miembro:</label>
+  <input id="memberId" type="number" [(ngModel)]="memberIdToSearch" />
+  <button (click)="searchByMemberId()">Buscar</button>
+  <button (click)="resetLoans()">Ver todos</button>
+</div>
+</div>
+
+<!-- Estado de carga -->
+<div *ngIf="loading">Cargando préstamos...</div>
+<div *ngIf="error" style="color:red">{{ error }}</div>
+
+<!-- Tabla de préstamos -->
+<table *ngIf="!loading && loans.length > 0" border="1" cellpadding="5">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Libro</th>
+      <th>Miembro</th>
+      <th>Fecha préstamo</th>
+      <th>Fecha límite</th>
+      <th>Fecha devolución</th>
+      <th>Estado</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let loan of loans">
+      <td>{{ loan.id }}</td>
+
+      <!-- Título clickable -->
+      <td>
+        <a href="#" (click)="viewBookDetails(loan.bookId); $event.preventDefault()">
+          {{ loan.bookTitle || loan.bookId }}
+        </a>
+      </td>
+
+      <td>{{ loan.memberName || loan.memberId }}</td>
+      <td>{{ loan.loanDate }}</td>
+      <td>{{ loan.dueDate }}</td>
+      <td>{{ loan.returnDate || '-' }}</td>
+      <td>{{ loan.status }}</td>
+
+      <td>
+        <button (click)="editLoan(loan.id)">Editar</button>
+        <button (click)="deleteLoan(loan.id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<div *ngIf="!loading && loans.length === 0">
+  No hay préstamos registrados.
+</div>
+
+<button (click)="router.navigateByUrl('/loans/new')">Nuevo Préstamo</button>
+
+<!-- Modal Detalles del Libro -->
+<div *ngIf="showBookModal" class="modal-backdrop">
+  <div class="modal">
+    <h3>Detalles del Libro</h3>
+    <div *ngIf="selectedBook">
+      <p><strong>Título:</strong> {{ selectedBook.title }}</p>
+      <p><strong>Autor:</strong> {{ selectedBook.author }}</p>
+      <p><strong>ISBN:</strong> {{ selectedBook.isbn }}</p>
+      <p><strong>Año:</strong> {{ selectedBook.publishedYear }}</p>
+      <p><strong>Copias totales:</strong> {{ selectedBook.totalCopies }}</p>
+      <p><strong>Sucursal:</strong> {{ selectedBook.library?.name || '—' }}</p>
+    </div>
+    <button (click)="closeBookModal()">Cerrar</button>
+  </div>
+</div>
